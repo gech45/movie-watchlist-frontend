@@ -1,0 +1,86 @@
+.App{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: green;
+}
+.App h1{
+  text-align: center;
+  width: 100%;
+}
+.movie-controls{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.movie-add{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 150px;
+  margin-top: 5px;
+  height: 40px;
+  
+}
+
+.movie-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.movie-search{
+display: flex;
+gap: 5px;
+}
+.movie-search input{
+  padding: 10px;
+  width: 200px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+.movie-search button{
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.movie-list-container{
+  width: 90%;
+  max-height: 500px;
+  overflow-y: auto;
+  
+}
+
+.movie-list th {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 1;
+}
+.movie-list{
+  width: 90%;
+  margin:30px auto;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 10px;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid #ddd;
+}
+
+
+.movie-list input[type="checkbox"] {
+  vertical-align: middle;
+}
