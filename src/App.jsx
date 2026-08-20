@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
-
+const API_URL = import.meta.env.VITE_API_URL;
 
 function App() {
 
@@ -8,7 +8,7 @@ const [searchTitle, setSearchTitle] = useState('');
 const [movies, setMovies] = useState([]);
 
 useEffect(() => {
-    fetch("http://localhost:5000/movies")
+    fetch(`${API_URL}/movies`)
     .then(response => response.json())
     .then(data => {
             setMovies(data);
@@ -23,7 +23,7 @@ useEffect(() => {
         return;
     }
 
-    const response = await fetch("http://localhost:5000/movies", {
+    const response = await fetch(`${API_URL}/movies`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -49,7 +49,7 @@ useEffect(() => {
   }
 
   const response = await fetch(
-    `http://localhost:5000/movies/search?title=${encodeURIComponent(searchTitle)}`
+    `${API_URL}/movies/search?title=${encodeURIComponent(searchTitle)}`
   );
 
   const data = await response.json();
@@ -60,7 +60,7 @@ useEffect(() => {
 const handleWatchedChange = async (id, Watched) => {
     const newWatched = Watched === 1 ? 0 : 1;
 
-    const response=await fetch(`http://localhost:5000/movies/${id}/watched`, {
+    const response=await fetch(`${API_URL}/movies/${id}/watched`, {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json'
@@ -89,7 +89,7 @@ const handleEditMovie = async (id) => {
         return;
     }
 
-    const response = await fetch(`http://localhost:5000/movies/${id}`, {
+    const response = await fetch(`${API_URL}/movies/${id}`, {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json'
@@ -116,7 +116,7 @@ const handleEditMovie = async (id) => {
 };
 
 const handleDelete = async (id) => {
-    const response = await fetch(`http://localhost:5000/movies/${id}`, {
+    const response = await fetch(`${API_URL}/movies/${id}`, {
         method: 'DELETE'
     });
 
