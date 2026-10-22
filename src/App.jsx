@@ -15,7 +15,7 @@ useEffect(() => {
         });
 }, []);
 
- const handleAddMovie = async (e) => {
+ const handleAddMovie = async () => {
     const newTitle = prompt("Enter the new movie title:");
     const newYear = prompt("Enter the new published year:");
 
